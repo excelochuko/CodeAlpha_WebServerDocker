@@ -31,6 +31,11 @@ Access the website:
 
     http://localhost:8088
 
+## Security Configuration
+
+- The web server is bound to `127.0.0.1:8088`, restricting access to the local machine.
+- The container exposes port `80` internally, mapped to host port `8088`.
+- Docker Compose manages the container with the `unless-stopped` restart policy.
 ## Container Management
 
 Stop:
