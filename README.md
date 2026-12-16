@@ -56,7 +56,13 @@ View logs:
 Remove the container and network:
 
     docker compose down
+### Verify the web server
 
+Run the following command to check the HTTP response:
+
+    curl -I http://localhost:8088
+
+Expected result: HTTP/1.1 200 OK, confirming that the Nginx web server is responding successfully.
 ## Testing
 
 The following tests were completed successfully:
