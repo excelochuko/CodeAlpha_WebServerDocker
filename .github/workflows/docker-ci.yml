@@ -20,3 +20,22 @@ jobs:
 
       - name: Validate Docker Compose configuration
         run: docker compose config
+
+      - name: Start Nginx container
+        run: docker run -d --name nginx-test -p 8088:80 codealpha-webserver
+
+      - name: Test Nginx HTTP response
+        run: |
+          for i in {1..10}; do
+            if curl --fail http://localhost:8088; then
+              echo "Nginx is responding successfully."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Nginx failed to respond."
+          exit 1
+
+      - name: Stop and remove test container
+        if: always()
+        run: docker rm -f nginx-test || true
