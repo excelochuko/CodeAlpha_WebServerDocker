@@ -89,3 +89,6 @@ The following tests were completed successfully:
 Excel Faleye
 
 GitHub: https://github.com/excelochuko
+## Project Screenshot
+
+![Docker Web Server Screenshot](webserver-screenshot.png)
